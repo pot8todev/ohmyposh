@@ -3,74 +3,75 @@ version = 3
 final_space = true
 
 [palette]
-  black = '#29315A'
-  blue = '#1E90FF'
-  Dblue = '#002147'
-  green = '#59C9A5'
-  Dbrown = '#3D2C2E'
-  red = '#D81E5B'
-  orange = '#F07623'
-  yellow = '#F3AE35'
-  salmon = '#C56C58'
-  salmonBright = '#FA8072'
-  white = '#E0DEF4'
+black = '#29315A'
+blue = '#1E90FF'
+Dblue = '#002147'
+green = '#59C9A5'
+Dbrown = '#3D2C2E'
+red = '#D81E5B'
+orange = '#F07623'
+yellow = '#F3AE35'
+salmon = '#C56C58'
+salmonBright = '#FA8072'
+white = '#E0DEF4'
 
 [[blocks]]
-  type = 'prompt'
-  alignment = 'left'
-  newline = true
+type = 'prompt'
+alignment = 'left'
+newline = true
 
-    [[blocks.segments]]
-    type = "os"
-    style = "diamond"
-    background= "p:black"
-    trailing_diamond = "<p:black,transparent></>"
+[[blocks.segments]]
+type = "os"
+style = "diamond"
+background = "p:black"
+trailing_diamond = "<p:black,transparent></>"
 
-    template = " {{ if .WSL }}WSL at {{ end }}{{.Icon}}"
-    foreground_templates = [
-        "{{if gt .Code 0}}p:red{{end}}", #red, if equals 0
-        "{{if eq .Code 0}}p:white{{end}}",#magenta, if equals 
-    ]
-  [blocks.segments.properties]
-   macos = " "
-   ubuntu = " "
-   # ubuntu = "󰻀 "
-   windows = " "
+template = " {{ if .WSL }}WSL at {{ end }}{{.Icon}}"
+foreground_templates = [
+    "{{if gt .Code 0}}p:red{{end}}",   #red, if equals 0
+    "{{if eq .Code 0}}p:white{{end}}", #magenta, if equals 
+]
+[blocks.segments.properties]
+macos = " "
+ubuntu = " "
+linuxmint = "󰣭 "
+debian = " "
+linux = " "
+windows = " "
 
- [[blocks.segments]]
-  type = "path"
-  style = "plain"
-  powerline_symbol = ""
-  # background = "p:Dblue"
-  template = " {{ .Path }} "
-  newline=true
+[[blocks.segments]]
+type = "path"
+style = "plain"
+powerline_symbol = ""
+# background = "p:Dblue"
+template = " {{ .Path }} "
+newline = true
+[blocks.segments.properties]
+style = "agnoster_short"
+mixed_threshold = 6      #max amount of letters for mixed
+max_depth = 3            #levels before agnoster uses folderIcon
 
-    [blocks.segments.properties]
-    style = "agnoster_short"
-    mixed_threshold = 6  #max amount of letters for mixed
-    max_depth = 3  #levels before agnoster uses folderIcon
-
-    # folder_separator_icon = "<p:white>\ueab6 </>"
-    folder_separator_icon = "/"
+# folder_separator_icon = "<p:white>\ueab6 </>"
+folder_separator_icon = "/"
 
 ## if we change style to agnoster
-    # folder_icon = " "
-    # folder_format = "<p:white>%s</>"
+# folder_icon = " "
+# folder_format = "<p:white>%s</>"
 
 ##HOME apple
-    home_icon = "" 
-    # hide_root_location = true
-    # left_format = "<p:transparentt>%s</>"
+home_icon = ""
+# hide_root_location = true
+# left_format = "<p:transparentt>%s</>"
 ## Cwd
-    right_format = "<p:salmonBright>%s</>"#salmon bright 
+right_format = "<p:salmonBright>%s</>" #salmon bright 
 
- [[blocks.segments]]
-    background= "p:black"
+[[blocks.segments]]
+background = "p:black"
 
 [[blocks]]
-type ='rprompt'
+type = 'rprompt'
 # alignment = 'right'
-newline=true
+newline = true
 overflow = 'hidden'
 
 [[blocks.segments]]
@@ -79,72 +80,66 @@ foreground = 'p:yellow'
 background = 'transparent'
 # template = '{{ .FormattedMs }}s'
 [blocks.segments.properties]
-threshold = 5000 #5s
+threshold = 5000    #5s
 style = 'roundrock'
+
 
 [[blocks.segments]]
 type = "git"
 style = "diamond"
-foreground= "p:yellow"
-background= "p:Dblue"
 
-leading_diamond ="<p:Dblue,transparent></>"
+foreground = "p:yellow"
+background = "p:Dblue"
+
+leading_diamond = "<p:Dblue,transparent></>"
 trailing_diamond = "<p:Dblue,transparent></>"
-#background = "#191f48"
-#powerline_symbol = ""
-# trailing_diamond = ""
 
-#adde README explaining all this
+template = " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} 󰄬 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} │{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} 󰏗 {{ .StashCount }}{{ end }} "
+
 foreground_templates = [
-    "{{ if or (.Working.Changed) (.Staging.Changed) }}p:salmon{{ end }}",#  󰱒 non-staged/non-commited
-    "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:white{{ end }}",#if is ahead AND behind, we diverged.
-    "{{ if gt .Ahead 0 }}#8566FF {{ end }}",#if commit is ahead/behind
-    "{{ if gt .Behind 0 }}#B388FF {{ end }}"
-
+    "{{ if or (.Working.Changed) (.Staging.Changed) }}p:salmon{{ end }}",
+    "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:white{{ end }}",
+    "{{ if gt .Ahead 0 }}#8566FF{{ end }}",
+    "{{ if gt .Behind 0 }}#B388FF{{ end }}",
 ]
-# 
-#'main' 
-#≡
-#  ?1 ~1  -staged||unstaged, n files
-#  stashed
-template = " {{ .UpstreamIcon }} {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }} {{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} "
-#branch_status:<working changes: ↑-aheoad ↓-behind, <qntCommits>> '|'<staging changes>;
 
 [blocks.segments.properties]
-branch_max_length = 10 
-      branch_icon = ' '
-      fetch_stash_count = true #
-      fetch_status = true
-      fetch_upstream_icon = true #github symbol
+branch_max_length = 15
+branch_icon = "󰘬 "
+branch_ahead_icon = "↑"
+branch_behind_icon = "↓"
+branch_identical_icon = "≡"
+branch_gone_icon = " "
 
+fetch_stash_count = true
+fetch_status = true
+fetch_upstream_icon = false
 
-    [[blocks.segments]]
-      type = 'time'
-      style = "diamond"
-      foreground = "p:black"
-      background = "p:salmon"
-      leading_diamond= "<transparent,p:salmon></>"
+[[blocks.segments]]
+type = 'time'
+style = "diamond"
+foreground = "p:black"
+background = "p:salmon"
+leading_diamond = "<transparent,p:salmon></>"
 
-        newline=true
-      [blocks.segments.properties]
-        time_format = "15:04  "
-     
+newline = true
+[blocks.segments.properties]
+time_format = "15:04  "
+
 #newline text block
 [[blocks]]
-  type ='prompt'
-  alignment = 'left'
+type = 'prompt'
+alignment = 'left'
 #aparencia do prompt no comando atual
-  [[blocks.segments]]
-    type = "text"
-    style = "plain"
-    foreground = "p:black"
+[[blocks.segments]]
+type = "text"
+style = "plain"
+foreground = "p:black"
 
-    template="╰<p:salmon></>"
-
+template = "╰><p:salmon></>"
 
 
 #aparencia do prompt no historico de comandos
-  [transient_prompt]
-   background = "transparent"
-   template= ') '
-
+[transient_prompt]
+background = "transparent"
+template = ') '
